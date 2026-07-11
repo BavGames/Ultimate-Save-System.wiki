@@ -1,5 +1,3 @@
-# Step 3: Saveable Component
-
 Every option on the component, in Details panel order.
 
 <!-- SS: Saveable Component secili, Details panelinde tum kategoriler acik -->
@@ -45,8 +43,9 @@ See [Step 6: Player Saving](Step-6:-Player-Saving).
 
 ## Editor tool
 
-**Tools > Ultimate Save System > Assign/Repair Save GUIDs** scans the open level and fixes
-duplicate identities (for example after copy-pasting actors between levels).
+**Tools > Ultimate Save System > Assign / Repair Save GUIDs** scans the open level and fixes
+duplicate identities (for example after copy-pasting actors between levels). The result is
+shown as a notification: "Save GUIDs: N assigned, N duplicate(s) re-keyed."
 
 <!-- SS: Tools menusu acik, Ultimate Save System girisi gorunuyor -->
 

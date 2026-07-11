@@ -9,9 +9,10 @@ any Blueprint - no casting, no subsystem boilerplate.
 |---|---|
 | **Save Game** (SlotName) | Save the world into a slot, synchronously. Returns a result struct. |
 | **Load Game** (SlotName) | Load a slot into the world, synchronously. Returns a result struct. |
-| **Save Game (Async)** | Latent version - captures on the game thread, writes on a background thread. |
-| **Load Game (Async)** | Latent version - reads on a background thread, restores on the game thread. |
-| **Save Game (Streaming)** / **Load Game (Streaming)** | Time-sliced for very large worlds. See [Step 7](Step-7:-Multiple-Maps-&-Streaming). |
+| **Save Game (Async)** | Latent node with Completed / Failed exec pins - captures on the game thread, writes on a background thread. |
+| **Load Game (Async)** | Latent node with Completed / Failed exec pins - reads on a background thread, restores on the game thread. |
+| **Save To Slot Streaming** / **Load From Slot Streaming** | On the Save Subsystem (Get Save Subsystem first). Time-sliced for very large worlds. See [Step 7](Step-7:-Multiple-Maps-&-Streaming). |
+| **Mount Slot For Level Streaming** / **Unmount Level Streaming** | On the Save Subsystem. Newly shown sub-levels lazily restore from the mounted slot. |
 
 The result struct contains **Success**, **Error** text and **Recovered From Backup**.
 
@@ -24,7 +25,7 @@ The result struct contains **Success**, **Error** text and **Recovered From Back
 | **Does Save Exist** | True if the slot file exists. |
 | **Delete Save** | Delete a slot (and its sidecar files). |
 | **Get All Save Slots** | List every slot name - build your save/load menu from this. |
-| **Get Save Slot Meta** | Timestamp, map name, play time and thumbnail info for one slot. |
+| **Get Save Slot Meta** | Timestamp, level name, playtime and custom key/value metadata for one slot. |
 | **Duplicate Save** | Copy a slot to a new name. |
 | **Rename Save** | Rename a slot. |
 

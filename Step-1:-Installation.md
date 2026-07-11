@@ -1,5 +1,3 @@
-# Step 1: Installation
-
 ## 1. Install the plugin
 
 Install Ultimate Save System from Fab into your engine, or copy the `UltimateSaveSystem` folder

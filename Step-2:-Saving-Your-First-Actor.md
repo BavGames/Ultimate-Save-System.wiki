@@ -1,5 +1,3 @@
-# Step 2: Saving Your First Actor
-
 Three steps: add the component, mark the variables, call save.
 
 ## 1. Add the Saveable Component

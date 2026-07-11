@@ -20,6 +20,7 @@ actors and player positions all come back exactly as saved, in single player and
 | [Step 8: Autosave & Checkpoints](Step-8:-Autosave-&-Checkpoints) | Autosave ring, manual triggers, checkpoints, save blockers |
 | [Step 9: Multiplayer](Step-9:-Multiplayer) | Server authority, client sync, what replicates and what does not |
 | [Step 10: Persistent & Custom Objects](Step-10:-Persistent-&-Custom-Objects) | Quest logs, profiles and other non-actor data |
+| [Step 11: Save Versions & Migration](Step-11:-Save-Versions-&-Migration) | Updating your game without breaking old saves |
 | [FAQ](FAQ) | Common questions and troubleshooting |
 
 ## Requirements

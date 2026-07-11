@@ -14,7 +14,7 @@ Open **Edit > Plugins**, search for "Ultimate Save System", tick **Enabled** and
 After the restart, check the Output Log for the startup line:
 
 ```
-LogPersistKit: PersistKit v1.0.0 initialized
+LogUSS: Ultimate Save System v1.0.0 initialized
 ```
 
 You should also see the settings page under

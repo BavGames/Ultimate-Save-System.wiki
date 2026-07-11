@@ -23,6 +23,15 @@ transforms, and the sync actor costs zero network time between loads.
 
 <!-- SS: 2 oyunculu PIE: server ve client pencerelerinde ayni yuklenmis sahne yan yana -->
 
+## "Load finished" event on clients
+
+Clients cannot bind to the Save Subsystem's load events (loads run on the server). For
+client UI ("Game Loaded" popup, fade-in), bind to **On Load Complete Replicated** on the
+**Pk Replication Controller** actor (find it with Get Actor Of Class after joining). It
+fires on every machine once the loaded state has been delivered.
+
+<!-- SS: Get Actor Of Class (PkReplicationController) -> Bind Event to On Load Complete Replicated grafigi -->
+
 ## What still needs YOUR replication
 
 The sync mirrors the moment of the load - it is a snapshot, not live replication.
@@ -57,4 +66,4 @@ the session - check the PIE Net Mode first.
 
 <!-- SS: Client Output Log'unda yukaridaki uc satirin gorunur oldugu ekran -->
 
-Next: [FAQ](FAQ)
+Next: [Step 10: Persistent & Custom Objects](Step-10:-Persistent-&-Custom-Objects)

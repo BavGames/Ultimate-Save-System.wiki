@@ -5,8 +5,8 @@ Works in Listen Server and Dedicated Server. Single player needs nothing from th
 - **Only the server saves and loads.** Save/Load called on a client is refused with a clean
   error. Gate your UI with **Has Save Authority**.
 - The save file lives on the server. Clients have no save files.
-- A client can *ask* the server to save by adding a **Save Request Component** to its
-  PlayerController and calling its request function - the server decides.
+- A client can *ask* the server by adding a **Save Request Component** to its
+  PlayerController and calling **Request Save** / **Request Load** - the server decides.
 
 ## What clients receive automatically
 
@@ -27,10 +27,10 @@ transforms, and the sync actor costs zero network time between loads.
 
 Clients cannot bind to the Save Subsystem's load events (loads run on the server). For
 client UI ("Game Loaded" popup, fade-in), bind to **On Load Complete Replicated** on the
-**Pk Replication Controller** actor (find it with Get Actor Of Class after joining). It
+**USS Replication Controller** actor (find it with Get Actor Of Class after joining). It
 fires on every machine once the loaded state has been delivered.
 
-<!-- SS: Get Actor Of Class (PkReplicationController) -> Bind Event to On Load Complete Replicated grafigi -->
+<!-- SS: Get Actor Of Class (USSReplicationController) -> Bind Event to On Load Complete Replicated grafigi -->
 
 ## What still needs YOUR replication
 

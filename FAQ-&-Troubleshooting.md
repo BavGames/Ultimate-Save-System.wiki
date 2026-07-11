@@ -1,5 +1,3 @@
-# FAQ & Troubleshooting
-
 ## "My actor is not being saved"
 
 1. Does it have a **Saveable Component**?
@@ -32,14 +30,9 @@ automatically; the result struct reports **Recovered From Backup = true**.
 
 ## "I updated my game and old saves broke"
 
-Use the migration chain:
-
-1. Create a Blueprint (or C++) class from **Pk Migration Step**.
-2. Set its From Version / To Version and implement the upgrade.
-3. Add it to **Migration Steps** in Project Settings and bump **Game Version**.
-
-Old saves are upgraded step by step on load. The chain is validated in the editor and logs
-a warning if a version gap exists.
+Adding or removing variables never breaks saves (serialization is name-based). Class renames
+and removals need a migration step - a full walkthrough with the built-in Class Remap and
+Drop Class steps is in [Step 11: Save Versions & Migration](Step-11:-Save-Versions-&-Migration).
 
 ## "Where are the save files?"
 
@@ -67,7 +60,7 @@ saving is server-only.
 
 ## Reading the logs
 
-Everything logs under **LogPersistKit**. The two most useful lines:
+Everything logs under **LogUSS**. The two most useful lines:
 
 ```
 Save 'Slot': wrote N record(s) ...

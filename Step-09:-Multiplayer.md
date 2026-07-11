@@ -23,6 +23,15 @@ transforms, and the sync actor costs zero network time between loads.
 
 <!-- SS: 2 oyunculu PIE: server ve client pencerelerinde ayni yuklenmis sahne yan yana -->
 
+## Late joiners: zero setup
+
+A player who connects after a load is handled automatically - the server detects the join,
+applies their saved record (position, camera, pawn per the Pawn Policy from
+[Step 06](Step-06:-Player-Saving)), and the sync actor delivers the loaded world state over
+their new connection. No BeginPlay logic, no component required - the Save Request Component
+only exists for Request Save / Request Load. Turn the behavior off with the
+**Restore Late Joiners** project setting if you spawn late joiners yourself.
+
 ## "Load finished" event on clients
 
 Clients cannot bind to the Save Subsystem's load events (loads run on the server). For

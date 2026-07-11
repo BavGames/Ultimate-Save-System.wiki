@@ -63,6 +63,6 @@ defaults; change settings only when you know why.
 
 | Setting | Meaning |
 |---|---|
-| **Verbose Logging** (off) | Per-actor `LogPersistKit` lines: what was captured, what was restored, timings. Turn on when something looks wrong, and read the Output Log. |
+| **Verbose Logging** (off) | Per-actor `LogUSS` lines: what was captured, what was restored, timings. Turn on when something looks wrong, and read the Output Log. |
 
 Next: [Step 6: Player Saving](Step-6:-Player-Saving)

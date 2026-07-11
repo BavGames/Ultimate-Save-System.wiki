@@ -19,6 +19,7 @@ actors and player positions all come back exactly as saved, in single player and
 | [Step 7: Multiple Maps & Streaming](Step-7:-Multiple-Maps-&-Streaming) | Per-map data, level streaming, async & streaming saves |
 | [Step 8: Autosave & Checkpoints](Step-8:-Autosave-&-Checkpoints) | Autosave ring, manual triggers, checkpoints, save blockers |
 | [Step 9: Multiplayer](Step-9:-Multiplayer) | Server authority, client sync, what replicates and what does not |
+| [Step 10: Persistent & Custom Objects](Step-10:-Persistent-&-Custom-Objects) | Quest logs, profiles and other non-actor data |
 | [FAQ](FAQ) | Common questions and troubleshooting |
 
 ## Requirements

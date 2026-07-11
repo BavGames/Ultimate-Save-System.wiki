@@ -40,12 +40,12 @@ actors you destroyed stay destroyed.
 
 ## Reacting to save/load
 
-Implement the **Pk Saveable** interface on the actor to receive events:
+Implement the **USS Saveable** interface on the actor to receive events:
 
 - **On Pre Save** - fires right before capture (flush transient state into SaveGame vars here)
 - **On Saved** - fires right after capture
 - **On Loaded** - fires after the actor's state has been restored (update visuals here)
 
-<!-- SS: Class Settings > Implemented Interfaces listesinde Pk Saveable eklenmis + Event On Loaded dugumu -->
+<!-- SS: Class Settings > Implemented Interfaces listesinde USS Saveable eklenmis + Event On Loaded dugumu -->
 
 Next: [Step 3: Saveable Component](Step-3:-Saveable-Component)

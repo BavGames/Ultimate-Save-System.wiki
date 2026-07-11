@@ -22,7 +22,7 @@ in either map puts the player where they stood **in that map**. Entering a map w
 pose leaves the player at the PlayerStart, and the log says so:
 
 ```
-LogPersistKit: Player ... has no saved pose for level '/Game/Maps/Town'; leaving them at the spawn point.
+LogUSS: Player ... has no saved pose for level '/Game/Maps/Town'; leaving them at the spawn point.
 ```
 
 ## Pawn policies

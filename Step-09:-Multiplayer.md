@@ -23,14 +23,19 @@ transforms, and the sync actor costs zero network time between loads.
 
 <!-- SS: 2 oyunculu PIE: server ve client pencerelerinde ayni yuklenmis sahne yan yana -->
 
-## Late joiners: zero setup
+## Joining and leaving: zero setup
 
-A player who connects after a load is handled automatically - the server detects the join,
-applies their saved record (position, camera, pawn per the Pawn Policy from
-[Step 06](Step-06:-Player-Saving)), and the sync actor delivers the loaded world state over
-their new connection. No BeginPlay logic, no component required - the Save Request Component
-only exists for Request Save / Request Load. Turn the behavior off with the
-**Restore Late Joiners** project setting if you spawn late joiners yourself.
+Both directions are handled automatically - no BeginPlay logic, no component required (the
+Save Request Component only exists for Request Save / Request Load):
+
+- **A player joins** (or rejoins): the server restores their saved data (and, per the Pawn
+  Policy from [Step 06](Step-06:-Player-Saving), their position/body), and the sync actor
+  delivers the loaded world state over their new connection. Opt out with the
+  **Restore Late Joiners** setting.
+- **A player leaves** (quit or connection loss): their state is snapshotted at that moment
+  and written to the active slot, so a world save made later - or never - cannot lose their
+  progress. Details in [Step 06](Step-06:-Player-Saving); opt out with the
+  **Save Players On Logout** setting.
 
 ## "Load finished" event on clients
 
@@ -57,10 +62,12 @@ Rule of thumb: loaded state = handled by the plugin; live gameplay state = your 
 
 ## Testing checklist
 
-1. PIE settings: **Net Mode = Play As Listen Server**, Number of Players = 2.
+1. Turn on **Verbose Logging** ([Step 05](Step-05:-Project-Settings)) - the diagnostic lines
+   below are silent without it.
+2. PIE settings: **Net Mode = Play As Listen Server**, Number of Players = 2.
    (Play Standalone starts two separate offline games - nothing can replicate.)
-2. Save and load in the server window.
-3. Both windows must show identical restored state.
+3. Save and load in the server window.
+4. Both windows must show identical restored state.
 
 Log lines to look for:
 

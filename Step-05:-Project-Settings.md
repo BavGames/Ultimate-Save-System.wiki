@@ -32,6 +32,7 @@ defaults; change settings only when you know why.
 | **Respawn Missing Level Actors** (on) | A saved level actor that was deleted from the level is respawned on load. Turn off if the current level design should win over old saves. |
 | **Save Players** (on) | Capture per-player state. |
 | **Save Persistent Objects** (on) / **Save Custom Objects** (on) | Capture registered objects. |
+| **Capture World On Teardown** (on) | Snapshot the world when a map change/quit starts, so an End Play save writes real state. Turn off for huge worlds (one capture per map change). |
 
 ## Multiplayer
 
@@ -39,7 +40,8 @@ defaults; change settings only when you know why.
 |---|---|
 | **Server Authoritative Only** (on) | Only the server saves/loads. v1.0 supports this mode only. |
 | **Restore Late Joiners** (on) | A player who joins after a load gets their saved record applied. |
-| **Player Pawn Policy** | *Restore Into Current Pawn* (default, session games) or *Persistent World Pawn* (survival). See [Step 6](Step-6:-Player-Saving). |
+| **Save Players On Logout** (on) | A departing player's state is written to the active slot the moment they leave - quit or connection loss. Off: it is still kept in memory and written with the next save. |
+| **Player Pawn Policy** | *Restore Into Current Pawn* (default, session games) or *Persistent World Pawn* (survival). See [Step 06](Step-06:-Player-Saving). |
 | **Auto Possess Saved Pawn** (off) | Persistent World Pawn only: possess the found body automatically. Off = you decide, via Find Player Pawn / Possess Saved Player Pawn. |
 
 ## Autosave & Checkpoints
@@ -63,6 +65,6 @@ defaults; change settings only when you know why.
 
 | Setting | Meaning |
 |---|---|
-| **Verbose Logging** (off) | Per-actor `LogUSS` lines: what was captured, what was restored, timings. Turn on when something looks wrong, and read the Output Log. |
+| **Verbose Logging** (off) | All diagnostic `LogUSS` lines: what was captured/restored per actor and per player, timings, multiplayer sync progress. Off = only warnings and errors. Turn on when something looks wrong, and read the Output Log. |
 
-Next: [Step 6: Player Saving](Step-6:-Player-Saving)
+Next: [Step 06: Player Saving](Step-06:-Player-Saving)

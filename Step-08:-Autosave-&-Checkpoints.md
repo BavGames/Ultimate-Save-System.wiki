@@ -44,4 +44,4 @@ Push Save Blocker (Reason: "Cutscene")   ... play cutscene ...   Pop Save Blocke
 While any blocker is pushed, every save (including autosave) is refused and reports a clean
 error. Reasons stack, so overlapping systems do not fight.
 
-Next: [Step 9: Multiplayer](Step-9:-Multiplayer)
+Next: [Step 09: Multiplayer](Step-09:-Multiplayer)

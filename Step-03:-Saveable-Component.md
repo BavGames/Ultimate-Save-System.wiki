@@ -31,7 +31,7 @@ On (default): if this level-placed actor is destroyed during play, the save reme
 ## Owner Player Id (read-only at runtime)
 
 Used by the Persistent World Pawn policy to link a pawn body to its player.
-See [Step 6: Player Saving](Step-6:-Player-Saving).
+See [Step 06: Player Saving](Step-06:-Player-Saving).
 
 ## How identity works (worth knowing)
 
@@ -49,4 +49,4 @@ shown as a notification: "Save GUIDs: N assigned, N duplicate(s) re-keyed."
 
 <!-- SS: Tools menusu acik, Ultimate Save System girisi gorunuyor -->
 
-Next: [Step 4: Functions](Step-4:-Functions)
+Next: [Step 04: Functions](Step-04:-Functions)

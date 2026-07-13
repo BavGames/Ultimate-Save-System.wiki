@@ -9,6 +9,29 @@ map name into the slot name.
 Map identity is the map's package path (PIE prefixes are stripped), so editor saves load in
 packaged builds and vice versa.
 
+## Changing maps (Open Level)
+
+The simple pattern just works - each map takes care of its own data:
+
+- GameMode **End Play** -> **Save Game (Async)**
+- GameMode **Begin Play** -> **Load Game (Async)**
+
+Behind the scenes: when a map change (or quit) starts, the system snapshots the whole world
+**before** any actor shuts down. A save fired from End Play writes that snapshot - real
+state, not a half-torn-down world. Loading one frame early is equally fine: the system
+defers the load until the world has begun play. The log confirms it:
+
+```
+LogUSS: World teardown: snapshotted 213 actor record(s) for saves fired during shutdown.
+LogUSS: Save 'World1': fired during world teardown - writing the state snapshotted at teardown start (213 record(s)).
+```
+
+<!-- SS: GameMode Event Graph: EndPlay -> Save Game (Async) ve BeginPlay -> Load Game (Async) -->
+
+The snapshot costs one capture per map change (**Capture World On Teardown** setting, on by
+default). For huge worlds where that capture is too heavy, turn it off and save during
+gameplay instead (autosave, or a save right before Open Level).
+
 ## Level streaming & sub-levels
 
 Streamed sub-levels are supported out of the box - your streaming setup does not change:
@@ -39,7 +62,7 @@ and stop the lazy restore with **Unmount Level Streaming**.
 
 Streaming behavior is tuned with three Project Settings: **Capture Budget Ms Per Frame**,
 **Streaming Memory Ceiling MB** and **Max Records Per Chunk**
-(see [Step 5](Step-5:-Project-Settings)).
+(see [Step 05](Step-05:-Project-Settings)).
 
 ## Very large worlds (millions of records)
 
@@ -59,7 +82,7 @@ The recipe for survival-scale games:
 5. **Let the fast path work for you**: actors still at their saved state cost almost nothing
    to restore. In a huge world where 1% changed, restore work scales with that 1%.
 
-Every load logs its timing - this line is your benchmark while tuning:
+With **Verbose Logging** on, every load logs its timing - this line is your benchmark while tuning:
 
 ```
 LogUSS: Restore: 300 in place, 0 respawned, 0 tombstoned, 0 skipped, 0 removed (2.9 ms)
@@ -71,7 +94,9 @@ sync handles the non-replicated remainder in paced batches.
 
 ## Player experience during async/streaming loads
 
-The player's saved position and camera are applied on the very first frame of the load, so
-they never watch themselves snap into place while the world streams in behind them.
+Apply the player's saved position from the pawn's Begin Play (Restore Player Pawn, or a manual
+teleport via Get Saved Player Transform - see [Step 06](Step-06:-Player-Saving)). Done there,
+the player is placed on their first frame and never watches themselves snap into position while
+the world streams in behind them.
 
-Next: [Step 8: Autosave & Checkpoints](Step-8:-Autosave-&-Checkpoints)
+Next: [Step 08: Autosave & Checkpoints](Step-08:-Autosave-&-Checkpoints)

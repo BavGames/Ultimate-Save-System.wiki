@@ -33,7 +33,7 @@ actors you destroyed stay destroyed.
 
 - The actor's world transform (optional, on by default)
 - Every SaveGame variable on the actor
-- Every SaveGame variable on its components (see policy in Step 3)
+- Every SaveGame variable on its components (see policy in Step 03)
 - Component transforms - including physics-simulated meshes, restored in world space
 - ISM / HISM / foliage per-instance transforms
 - Whether the actor was destroyed (tombstone)
@@ -48,4 +48,4 @@ Implement the **USS Saveable** interface on the actor to receive events:
 
 <!-- SS: Class Settings > Implemented Interfaces listesinde USS Saveable eklenmis + Event On Loaded dugumu -->
 
-Next: [Step 3: Saveable Component](Step-3:-Saveable-Component)
+Next: [Step 03: Saveable Component](Step-03:-Saveable-Component)

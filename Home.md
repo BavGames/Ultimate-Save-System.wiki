@@ -39,9 +39,3 @@ actors and player positions all come back exactly as saved, in single player and
 - Unreal Engine 5.3 or newer
 - No C++ knowledge required - everything is exposed to Blueprint
 - No third-party dependencies
-
-## Quick links
-
-- Fab listing: (link)
-- Discord: (link)
-- Support: see the README inside the plugin

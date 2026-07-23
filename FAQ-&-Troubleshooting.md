@@ -28,19 +28,18 @@ written with the first save).
 ## "How do I save PlayerController (or PlayerState) variables?"
 
 Just mark them **Save Game** - they are captured and restored automatically, keyed by the
-player id. **Do not add a Saveable Component to the PlayerController or PlayerState.** They are
-not world actors, so the world save would try to reconcile them by position and could pull the
-pawn to a stale spot. The Saveable Component belongs on the pawn and on ordinary world actors.
+player id. A Saveable Component on the PlayerController or PlayerState does nothing (the world
+save ignores controllers entirely) - the component belongs on the pawn and on ordinary world
+actors.
 
 ## "My player teleports to its last position on its own (Restore Into Current Pawn)"
 
 Under **Restore Into Current Pawn**, position is yours to apply - the automatic load restores
-only the pawn's SaveGame data, never its transform. If the pawn moves back to its saved spot
-without you calling **Restore Player Pawn**, the pawn is being captured by the **world** save,
-not the player save. That happens when the pawn is a world-saved actor - most often a pawn you
-dragged into the level (Auto Possess Player). Let the GameMode spawn the pawn at a PlayerStart,
-and apply the saved position yourself with **Restore Player Pawn** or **Get Saved Player
-Transform** (see [Step 06](Step-06:-Player-Saving)).
+only the pawn's SaveGame data, never its transform. The world save never captures or moves a
+player's pawn under this policy (not even one you dragged into the level), so this cannot come
+from the plugin. If it happens with a slot written by an older plugin version, delete that
+slot: old files could carry a world record of the pawn. Otherwise look for your own Blueprint
+calling **Restore Player Pawn** or a Set Actor Location.
 
 ## "Saving on map change / quit"
 
@@ -81,6 +80,14 @@ changes. Save keeps the records of actors sitting in unloaded cells (carry-over)
 them until their cell streams in, then applies state (including tombstones) to just that cell.
 Nothing to configure - a load auto-mounts the slot for cell streaming.
 
+## "My runtime-spawned physics actor falls into the void when I walk away (World Partition)"
+
+World Partition streams only level-placed actors. An actor spawned at runtime belongs to no
+cell - it stays loaded forever, but the GROUND under it is a cell and streams out; physics
+then drops the actor. This is engine behavior, not the save system. Handle it in gameplay
+(e.g. disable Simulate Physics on spawned props when the player leaves the area). The save
+side is unaffected: whatever state the actor is in at save time is what loads back.
+
 ## "Does it support PCG?"
 
 Yes, by seed. PCG content is procedural, so the system saves each PCG component's **Seed**
@@ -93,10 +100,10 @@ plugin installed (it simply no-ops).
 
 `slot.players` holds per-player records keyed by a stable player id: PlayerState/Controller
 SaveGame variables and the player's per-map position - so a fresh GameMode pawn can be filled
-after travel or on rejoin (multiplayer). If your pawn itself carries a Saveable Component, the
-world domain (`.sav`) already restores its position and variables - then you do NOT need
-Restore Player Pawn for position; it exists for the session model (no marker on the pawn) and
-for multiplayer rejoin.
+after travel or on rejoin (multiplayer). Under **Restore Into Current Pawn** the world save
+never touches a player's pawn, so position always comes from **Restore Player Pawn** or
+**Get Saved Player Transform**. Under **Persistent World Pawn** the body is a world actor and
+`.sav` restores it in full - no Restore Player Pawn needed there.
 
 ## "How big can a save get?"
 

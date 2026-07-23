@@ -1,6 +1,6 @@
 Every option on the component, in Details panel order.
 
-<!-- SS: Saveable Component secili, Details panelinde tum kategoriler acik -->
+<img width="656" height="468" alt="image" src="https://github.com/user-attachments/assets/26a80bee-22ea-446d-9713-967bf0a036da" />
 
 ## Save Transform
 
@@ -49,6 +49,6 @@ See [Step 06: Player Saving](Step-06:-Player-Saving).
 duplicate identities (for example after copy-pasting actors between levels). The result is
 shown as a notification: "Save GUIDs: N assigned, N duplicate(s) re-keyed."
 
-<!-- SS: Tools menusu acik, Ultimate Save System girisi gorunuyor -->
+<img width="610" height="822" alt="image" src="https://github.com/user-attachments/assets/7a8a776b-637d-4ed8-8584-69a3f2c8c5e2" />
 
 Next: [Step 04: Functions](Step-04:-Functions)

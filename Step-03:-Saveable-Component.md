@@ -30,7 +30,9 @@ On (default): if this level-placed actor is destroyed during play, the save reme
 
 ## Owner Player Id (read-only at runtime)
 
-Used by the Persistent World Pawn policy to link a pawn body to its player.
+Set automatically when a player possesses the pawn. It marks the pawn as belonging to that
+player - the world save leaves player pawns alone (their state lives in the player record),
+and the Persistent World Pawn policy uses it to re-attach a returning player to their body.
 See [Step 06: Player Saving](Step-06:-Player-Saving).
 
 ## How identity works (worth knowing)

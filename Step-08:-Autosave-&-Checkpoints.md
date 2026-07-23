@@ -5,7 +5,7 @@ Every **Autosave Interval Seconds** the world is saved into a rotating ring of
 **Autosave Slot Count** slots (`AutoSave_0`, `AutoSave_1`, ...). The ring resumes correctly
 after a restart - it never overwrites the newest autosave first.
 
-<!-- SS: Project Settings Autosave bolumu: Enable Autosave acik, interval ve slot count gorunuyor -->
+<img width="608" height="113" alt="image" src="https://github.com/user-attachments/assets/b0ffd475-b17c-4089-a5d7-0071bfa440e8" />
 
 Runtime control:
 
@@ -19,7 +19,7 @@ Runtime control:
 Call **Autosave Now** with **Synchronous = true** from your quit path (GameMode End Play,
 quit button). Synchronous matters: an async save started during shutdown is cut off.
 
-<!-- SS: GameMode EndPlay -> Autosave Now (Synchronous=true) BP grafigi -->
+<img width="486" height="210" alt="image" src="https://github.com/user-attachments/assets/6a40dae3-74cd-4e46-be72-1e45933e8dfa" />
 
 ## Checkpoints
 

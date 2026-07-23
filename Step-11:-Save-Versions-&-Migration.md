@@ -30,7 +30,7 @@ save v1 -> [Step v1->v2] -> [Step v2->v3] -> current (v3)
 
 The chain is validated in the editor - a gap or overlap logs a warning immediately.
 
-<!-- SS: Project Settings > Versioning: Game Version 3 ve Migration Steps listesinde 2 adim -->
+<img width="667" height="227" alt="image" src="https://github.com/user-attachments/assets/11b0e21b-5655-44d5-a830-877770c39d9b" />
 
 ## Walkthrough: renamed a Blueprint class
 
@@ -44,7 +44,7 @@ Say v1 saves contain `BP_Barrel` and you renamed it to `BP_ExplosiveBarrel`:
 
 Old saves now remap on load; new saves are written as v2.
 
-<!-- SS: Class Remap adiminin detay paneli: From/To Version ve From/To Class dolu -->
+<img width="642" height="325" alt="image" src="https://github.com/user-attachments/assets/f06600a6-5af8-488e-a7ff-ec1d95cd7105" />
 
 ## Built-in steps
 

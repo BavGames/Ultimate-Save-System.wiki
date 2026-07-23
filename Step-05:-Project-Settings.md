@@ -1,7 +1,7 @@
 **Edit > Project Settings > Plugins > Ultimate Save System.** Everything here works with the
 defaults; change settings only when you know why.
 
-<!-- SS: Project Settings sayfasinin tamami, kategoriler gorunur sekilde -->
+<img width="818" height="895" alt="image" src="https://github.com/user-attachments/assets/164e8b8b-4225-44dc-820b-c14d8fbe9940" />
 
 ## Versioning
 

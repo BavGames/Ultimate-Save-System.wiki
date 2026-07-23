@@ -1,7 +1,7 @@
 Every Blueprint node. All of them live in the "Ultimate Save System" category and work from
 any Blueprint - no casting, no subsystem boilerplate.
 
-<!-- SS: BP palette/context menusunde Ultimate Save System kategorisi acilmis, node listesi gorunuyor -->
+<img width="423" height="418" alt="image" src="https://github.com/user-attachments/assets/cbffc3f8-d3a8-4c25-903f-b5bf21128047" />
 
 ## Save & Load
 
@@ -16,7 +16,7 @@ any Blueprint - no casting, no subsystem boilerplate.
 
 The result struct contains **Success**, **Error** text and **Recovered From Backup**.
 
-<!-- SS: Save Game node'unun pinleri ve result strukturu Break edilmis hali -->
+<img width="582" height="323" alt="image" src="https://github.com/user-attachments/assets/c77c50df-6f3c-401f-b31a-1560989a509f" />
 
 ## Slot management
 

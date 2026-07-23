@@ -16,10 +16,9 @@ as SaveGame - exactly like any other actor. That is all.
   each map (see below). Camera rotation is not saved; the view starts at the engine default.
 
 > **PlayerController and PlayerState variables are automatic.** Just mark them SaveGame - the
-> player system captures and restores them keyed by the player id. **Do not add a Saveable
-> Component to the PlayerController** (or PlayerState): it is not a world actor, so the world
-> save would try to reconcile it by position and could pull the pawn to a stale spot. The
-> Saveable Component belongs on the pawn and on ordinary world actors only.
+> player system captures and restores them keyed by the player id. A Saveable Component on the
+> controller or player state does nothing (the world save ignores controllers entirely); the
+> component belongs on the pawn and on ordinary world actors only.
 
 ## Per-map positions
 

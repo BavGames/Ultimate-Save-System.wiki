@@ -6,7 +6,10 @@ follows them across maps and sessions - in single player and multiplayer.
 Add a **Saveable Component** to your player pawn and mark its variables (health, inventory)
 as SaveGame - exactly like any other actor. That is all.
 
-<!-- SS: Karakter BP'sinde Saveable Component + SaveGame isaretli birkac degisken -->
+<img width="556" height="345" alt="image" src="https://github.com/user-attachments/assets/1641a5cb-8747-4327-9731-be867b8c8281" />
+
+
+<img width="544" height="747" alt="image" src="https://github.com/user-attachments/assets/be7967dc-065a-4169-b023-6f42804e260c" />
 
 ## What is saved per player
 
@@ -53,7 +56,7 @@ server-only); the server's movement replication carries the pawn to its spot on 
 
 The camera is left at the engine default (it is not saved or restored).
 
-<!-- SS: Pawn Begin Play -> Get Save Subsystem -> Restore Player Pawn (Get Controller) grafigi -->
+<img width="902" height="259" alt="image" src="https://github.com/user-attachments/assets/7fcc7d42-f3b0-4988-bdd8-bc4613f29a34" />
 
 ### Persistent World Pawn (Survival)
 
@@ -66,9 +69,10 @@ never pours into a fresh pawn here; instead you re-attach the player to their bo
 - Off (default): you decide when, using **Find Player Pawn** (returns the body) and
   **Possess Saved Player Pawn** from Blueprint.
 
-<!-- SS: PersistentWorldPawn + FindPlayerPawn -> Possess grafigi -->
+<img width="279" height="155" alt="image" src="https://github.com/user-attachments/assets/cfce7e69-18fa-4889-8458-0d9484a056e7" />
 
-**Which node for which policy:** Restore Into Current Pawn -> **Restore Player Pawn**;
+
+**Which node for which policy:**
 Persistent World Pawn -> **Find Player Pawn** (+ Possess Saved Player Pawn).
 
 ## Players who leave are never lost

@@ -30,6 +30,6 @@ The two settings most projects touch later:
 - **Enable Autosave** - periodic automatic saves (off by default)
 - **Verbose Logging** - per-actor log lines while debugging (off by default)
 
-Every setting is explained in [Step 5: Project Settings](Step-5:-Project-Settings).
+Every setting is explained in [Step 05: Project Settings](Step-05:-Project-Settings).
 
-Next: [Step 2: Saving Your First Actor](Step-2:-Saving-Your-First-Actor)
+Next: [Step 02: Saving Your First Actor](Step-02:-Saving-Your-First-Actor)

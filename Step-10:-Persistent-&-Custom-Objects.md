@@ -25,7 +25,7 @@ shared file that **every slot sees**. Use it for things that must survive slot c
 Register once, early - Game Instance Init is the natural place. Registration is sticky:
 every save captures the object, every load restores it.
 
-<!-- SS: GameInstance Init eventinde Register Custom Object + Register Persistent Object ornegi -->
+<img width="776" height="268" alt="image" src="https://github.com/user-attachments/assets/d2137231-1431-4594-a5f7-fb156bc41e4a" />
 
 ```
 Game Instance > Event Init

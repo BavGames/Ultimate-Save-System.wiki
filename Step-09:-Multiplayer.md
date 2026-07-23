@@ -21,7 +21,7 @@ After a server load, the restored state is mirrored to every client - no setup:
 Delivery is bandwidth-safe: only changed entries are sent, in paced batches, with quantized
 transforms, and the sync actor costs zero network time between loads.
 
-<!-- SS: 2 oyunculu PIE: server ve client pencerelerinde ayni yuklenmis sahne yan yana -->
+<img width="636" height="853" alt="image" src="https://github.com/user-attachments/assets/f6174442-946e-459c-82d4-683031ae44be" />
 
 ## Joining and leaving: zero setup
 
@@ -44,7 +44,7 @@ client UI ("Game Loaded" popup, fade-in), bind to **On Load Complete Replicated*
 **USS Replication Controller** actor (find it with Get Actor Of Class after joining). It
 fires on every machine once the loaded state has been delivered.
 
-<!-- SS: Get Actor Of Class (USSReplicationController) -> Bind Event to On Load Complete Replicated grafigi -->
+<img width="746" height="287" alt="image" src="https://github.com/user-attachments/assets/51141d68-fc24-475e-b330-6cad1919abe6" />
 
 ## What still needs YOUR replication
 
@@ -80,6 +80,9 @@ Client: applied restored transforms for 12 of 12 actor(s).
 If the "controller ready" line never appears in the client log, there is no replication in
 the session - check the PIE Net Mode first.
 
-<!-- SS: Client Output Log'unda yukaridaki uc satirin gorunur oldugu ekran -->
+<img width="685" height="90" alt="image" src="https://github.com/user-attachments/assets/8c1b75db-6212-4354-906d-b5df4648008e" />
+<img width="681" height="85" alt="image" src="https://github.com/user-attachments/assets/459332aa-f81f-4407-b0b1-8d0c9ad0c534" />
+<img width="616" height="83" alt="image" src="https://github.com/user-attachments/assets/a0bce7cc-00f5-4e9e-8fdc-65bfa243de80" />
+
 
 Next: [Step 10: Persistent & Custom Objects](Step-10:-Persistent-&-Custom-Objects)

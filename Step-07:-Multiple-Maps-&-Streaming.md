@@ -6,6 +6,11 @@ Save data is chunked **per map** inside the slot file. Saving in map B does not 
 data. Loading reads only the chunks of the maps currently loaded. You never need to put the
 map name into the slot name.
 
+The FIRST time you load the slot in a map it has never been saved in, there is simply no world
+data for it yet - the load still succeeds: players and registered objects restore, the world
+part is skipped, and the map's chunk appears with its first save. Your Begin Play -> Load Game
+works unchanged on brand-new maps.
+
 Map identity is the map's package path (PIE prefixes are stripped), so editor saves load in
 packaged builds and vice versa.
 
